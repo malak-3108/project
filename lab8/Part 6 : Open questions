@@ -1,0 +1,14 @@
+Question 1:
+The optimizer does not run the query to know its time. It makes its decision based on estimations. The DBA should run EXPLAIN and compare the time with the time before the index, and then decide whether to drop the index or not.
+
+Question 3:
+The clustered index is the primary key index on resId, because the rows are stored in the table in the same order as the index. resId needs no secondary index, because the rows are next to each other, so the time is already optimal. Creating a secondary index would not help, because it is not clustered, and the index would have to search the disk for each row separately.
+
+Question 4:
+SELECT resId, purpose FROM Reservation WHERE status = 'APPROVED' AND plannedStart >= '2026-07-01'; The column purpose breaks it because purpose is not in ix_cover, so MySQL has to go back to the main Reservation table to read it.
+
+Question 5:
+Partitioning is better to quickly delete data or scan a whole time period across many columns. An index is better to find a small number of specific rows using multiple columns, or answer a query directly from the index.
+
+Question 6:
+The stock triggers would run once for every single row loaded, forcing MySQL to do extra reads and updates on every row and making the load much slower. 
