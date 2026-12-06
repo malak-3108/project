@@ -1,0 +1,1694 @@
+    ->     plannedStart TIMESTAMP    NOT NULL,
+    ->     plannedEnd   TIMESTAMP    NOT NULL,
+    ->     purpose      VARCHAR(255) NOT NULL,
+    ->     status       VARCHAR(20)  NOT NULL,
+    ->     madeByPid    INT          NOT NULL,
+    ->     projectCode  VARCHAR(50)  NOT NULL,
+    ->     approverPid  INT
+    -> );
+Query OK, 0 rows affected (0.09 sec)
+
+mysql> LOAD DATA LOCAL INFILE 'data/Reservation.csv'
+    -> INTO TABLE ReservationTest
+    -> FIELDS TERMINATED BY ','
+    -> OPTIONALLY ENCLOSED BY '"'
+    -> LINES TERMINATED BY '\n';
+Query OK, 1200000 rows affected, 409 warnings (32.31 sec)
+Records: 1200000  Deleted: 0  Skipped: 0  Warnings: 409
+
+mysql> ALTER TABLE ReservationTest
+    -> ADD INDEX ( madeByPid ) , ADD INDEX ( projectCode ) ,
+    -> ADD INDEX ( approverPid ) ,
+    -> ADD INDEX ( status , plannedStart , plannedEnd ) ;
+Query OK, 0 rows affected (20.39 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> TRUNCATE TABLE ReservationTest;
+Query OK, 0 rows affected (0.18 sec)
+
+mysql> LOAD DATA LOCAL INFILE 'data/Reservation.csv'
+    -> INTO TABLE ReservationTest
+    -> FIELDS TERMINATED BY ','
+    -> OPTIONALLY ENCLOSED BY '"'
+    -> LINES TERMINATED BY '\n';
+Query OK, 1200000 rows affected, 409 warnings (1 min 23.30 sec)
+Records: 1200000  Deleted: 0  Skipped: 0  Warnings: 409
+
+mysql> DROP TABLE ReservationTest;
+Query OK, 0 rows affected (0.22 sec)
+
+mysql> SELECT NAME , ROUND ( FILE_SIZE /1048576) AS sizeMB
+    -> FROM information_schema . INNODB_TABLESPACES
+    -> WHERE NAME LIKE ’ rlms_perf /% ’ ORDER BY FILE_SIZE DESC ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '? rlms_perf /% ? ORDER BY FILE_SIZE DESC' at line 3
+mysql> SELECT NAME , ROUND ( FILE_SIZE /1048576) AS sizeMB
+    -> FROM information_schema . INNODB_TABLESPACES
+    ->                                                           
+    -> ;
++-----------------------------+--------+
+| NAME                        | sizeMB |
++-----------------------------+--------+
+| mysql                       |     26 |
+| innodb_temporary            |     12 |
+| innodb_undo_001             |     32 |
+| innodb_undo_002             |     80 |
+| sys/sys_config              |      0 |
+| lab6/person                 |      0 |
+| lab6/student                |      0 |
+| lab6/employee               |      0 |
+| lab6/academic               |      0 |
+| lab6/faculty                |      0 |
+| lab6/administrative         |      0 |
+| lab6/technical              |      0 |
+| lab6/advises                |      0 |
+| lab6/laboratory             |      0 |
+| lab6/attached               |      0 |
+| views/students              |      0 |
+| practice/sailors            |      0 |
+| practice/boats              |      0 |
+| practice/reserves           |      0 |
+| practice2/sailors           |      0 |
+| practice2/boats             |      0 |
+| practice2/reserves          |      0 |
+| rlms_perf/person            |     12 |
+| rlms_perf/student           |      9 |
+| rlms_perf/employee          |      1 |
+| rlms_perf/academic          |      0 |
+| rlms_perf/administrative    |      0 |
+| rlms_perf/technical         |      0 |
+| rlms_perf/faculty           |      0 |
+| rlms_perf/advises           |      9 |
+| rlms_perf/laboratory        |      0 |
+| rlms_perf/attached          |      1 |
+| rlms_perf/researchproject   |      0 |
+| rlms_perf/participates      |      1 |
+| rlms_perf/budget            |      0 |
+| rlms_perf/fundsprj          |      0 |
+| rlms_perf/fundslab          |      0 |
+| rlms_perf/equipmentmodel    |      0 |
+| rlms_perf/equipmentunit     |     11 |
+| rlms_perf/certification     |      0 |
+| rlms_perf/requires          |      0 |
+| rlms_perf/holds             |      9 |
+| rlms_perf/reservation       |    204 |
+| rlms_perf/reserves          |    108 |
+| rlms_perf/maintenance       |     20 |
+| rlms_perf/calibrationrecord |     10 |
+| rlms_perf/consumable        |      0 |
+| rlms_perf/supplier          |      0 |
+| rlms_perf/supplies          |      0 |
+| rlms_perf/stocks            |      0 |
+| rlms_perf/consumes          |     44 |
++-----------------------------+--------+
+51 rows in set (0.28 sec)
+
+mysql> SELECT NAME, ROUND(FILE_SIZE / 1048576) AS sizeMB
+    -> FROM information_schema.INNODB_TABLESPACES
+    -> WHERE NAME LIKE 'rlms_perf/%'
+    -> ORDER BY FILE_SIZE DESC;
++-----------------------------+--------+
+| NAME                        | sizeMB |
++-----------------------------+--------+
+| rlms_perf/reservation       |    204 |
+| rlms_perf/reserves          |    108 |
+| rlms_perf/consumes          |     44 |
+| rlms_perf/maintenance       |     20 |
+| rlms_perf/person            |     12 |
+| rlms_perf/equipmentunit     |     11 |
+| rlms_perf/calibrationrecord |     10 |
+| rlms_perf/student           |      9 |
+| rlms_perf/advises           |      9 |
+| rlms_perf/holds             |      9 |
+| rlms_perf/attached          |      1 |
+| rlms_perf/employee          |      1 |
+| rlms_perf/participates      |      1 |
+| rlms_perf/stocks            |      0 |
+| rlms_perf/budget            |      0 |
+| rlms_perf/fundsprj          |      0 |
+| rlms_perf/supplies          |      0 |
+| rlms_perf/researchproject   |      0 |
+| rlms_perf/academic          |      0 |
+| rlms_perf/technical         |      0 |
+| rlms_perf/faculty           |      0 |
+| rlms_perf/consumable        |      0 |
+| rlms_perf/laboratory        |      0 |
+| rlms_perf/fundslab          |      0 |
+| rlms_perf/equipmentmodel    |      0 |
+| rlms_perf/requires          |      0 |
+| rlms_perf/administrative    |      0 |
+| rlms_perf/certification     |      0 |
+| rlms_perf/supplier          |      0 |
++-----------------------------+--------+
+29 rows in set (0.07 sec)
+
+mysql> SET GLOBAL slow_query_log = ON ;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> SET GLOBAL log_output = ’ TABLE ’;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '? TABLE ?' at line 1
+mysql> SET GLOBAL long_query_time = 0.2;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> SET GLOBAL slow_query_log = ON;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> SET GLOBAL log_output = 'TABLE';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> SET GLOBAL long_query_time = 0.2;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> \c
+mysql> /c
+    -> 
+    -> exit
+    -> exit;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '/c
+
+exit
+exit' at line 1
+mysql> exit
+Bye
+(base) PS C:\Users\malak\OneDrive\Desktop\S3 program\db_lab8> & "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p --local-infile=1
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 18
+Server version: 8.0.46 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> USE rlms_perf;      
+Database changed
+mysql> SOURCE wordload.sql;
+ERROR: 
+Failed to open file 'wordload.sql', error: 2
+mysql> SOURCE workload.sql;
++--------+---------------------+---------------------+---------------------+-------------------------+-----------+-----------+-------------+-------------+
+| resId  | submissionTS        | plannedStart        | plannedEnd          | purpose                 | status    | madeByPid | projectCode | approverPid |
++--------+---------------------+---------------------+---------------------+-------------------------+-----------+-----------+-------------+-------------+
+| 654321 | 2025-03-26 02:00:00 | 2025-04-14 02:00:00 | 2025-04-14 06:00:00 | sensor characterization | Completed |      8982 | P00234      |        2598 |
++--------+---------------------+---------------------+---------------------+-------------------------+-----------+-----------+-------------+-------------+
+1 row in set (0.00 sec)
+
++------------+----------+
+| nCompleted | avgHours |
++------------+----------+
+|      27235 |  36.3532 |
++------------+----------+
+1 row in set (1.45 sec)
+
++-------+--------------------+---------------+
+| labId | name               | nReservations |
++-------+--------------------+---------------+
+|    13 | Chemistry Lab 13   |           980 |
+|    20 | Robotics Lab 20    |           955 |
+|    32 | Agritech Lab 32    |           947 |
+|    15 | Computing Lab 15   |           934 |
+|    40 | Physics Lab 40     |           932 |
+|    35 | Computing Lab 35   |           930 |
+|    38 | Physics Lab 38     |           928 |
+|    12 | Biology Lab 12     |           926 |
+|    14 | Robotics Lab 14    |           920 |
+|     2 | Energy Lab 2       |           919 |
+|     4 | Energy Lab 4       |           912 |
+|     7 | Computing Lab 7    |           912 |
+|    11 | Materials Lab 11   |           909 |
+|    10 | Chemistry Lab 10   |           899 |
+|    28 | Materials Lab 28   |           895 |
+|    16 | Computing Lab 16   |           895 |
+|    18 | Materials Lab 18   |           893 |
+|    26 | Physics Lab 26     |           892 |
+|    29 | Physics Lab 29     |           884 |
+|     9 | Chemistry Lab 9    |           881 |
+|    19 | Computing Lab 19   |           880 |
+|    31 | Materials Lab 31   |           878 |
+|     1 | Physics Laboratory |           878 |
+|    17 | Computing Lab 17   |           877 |
+|    36 | Energy Lab 36      |           877 |
+|    23 | Energy Lab 23      |           877 |
+|    22 | Energy Lab 22      |           873 |
+|    30 | Biology Lab 30     |           871 |
+|     3 | Energy Lab 3       |           868 |
+|     8 | Chemistry Lab 8    |           848 |
+|     5 | Biology Lab 5      |           844 |
+|    39 | Energy Lab 39      |           844 |
+|    33 | Robotics Lab 33    |           839 |
+|    34 | Chemistry Lab 34   |           838 |
+|    37 | Chemistry Lab 37   |           838 |
+|    25 | Chemistry Lab 25   |           820 |
+|    27 | Materials Lab 27   |           815 |
+|     6 | Agritech Lab 6     |           814 |
+|    21 | Agritech Lab 21    |           800 |
+|    24 | Computing Lab 24   |           779 |
++-------+--------------------+---------------+
+40 rows in set (3.88 sec)
+
++--------------------+
+| name               |
++--------------------+
+| Physics Laboratory |
+| Energy Lab 2       |
+| Energy Lab 3       |
+| Energy Lab 4       |
+| Biology Lab 5      |
+| Agritech Lab 6     |
+| Computing Lab 7    |
+| Chemistry Lab 8    |
+| Chemistry Lab 9    |
+| Chemistry Lab 10   |
+| Materials Lab 11   |
+| Biology Lab 12     |
+| Chemistry Lab 13   |
+| Robotics Lab 14    |
+| Computing Lab 15   |
+| Computing Lab 16   |
+| Computing Lab 17   |
+| Materials Lab 18   |
+| Computing Lab 19   |
+| Robotics Lab 20    |
+| Agritech Lab 21    |
+| Energy Lab 22      |
+| Energy Lab 23      |
+| Computing Lab 24   |
+| Chemistry Lab 25   |
+| Physics Lab 26     |
+| Materials Lab 27   |
+| Materials Lab 28   |
+| Physics Lab 29     |
+| Biology Lab 30     |
+| Materials Lab 31   |
+| Agritech Lab 32    |
+| Robotics Lab 33    |
+| Chemistry Lab 34   |
+| Computing Lab 35   |
+| Energy Lab 36      |
+| Chemistry Lab 37   |
+| Physics Lab 38     |
+| Energy Lab 39      |
+| Physics Lab 40     |
++--------------------+
+40 rows in set (3.53 sec)
+
++--------+---------------------+---------------------+
+| resId  | plannedStart        | plannedEnd          |
++--------+---------------------+---------------------+
+| 312106 | 2026-12-12 22:00:00 | 2026-12-15 20:00:00 |
++--------+---------------------+---------------------+
+1 row in set (0.02 sec)
+
+mysql> SELECT start_time , query_time , rows_sent , rows_examined ,
+    -> LEFT ( sql_text , 60) AS query
+    -> FROM mysql . slow_log ORDER BY query_time DESC ;
++----------------------------+-----------------+-----------+---------------+----------------------------------------------------------------------------------------------------------------------------+
+| start_time                 | query_time      | rows_sent | rows_examined | query                                                                                                                      |
++----------------------------+-----------------+-----------+---------------+----------------------------------------------------------------------------------------------------------------------------+
+| 2026-12-05 12:05:43.607748 | 00:00:03.866401 |        40 |       1342144 | 0x53454C454354206C2E6C616249642C206C2E6E616D652C20434F554E542844495354494E435420722E726573496429204153206E5265736572766174 |
+| 2026-12-05 12:05:47.243217 | 00:00:03.531782 |        40 |       1271132 | 0x53454C4543542044495354494E4354206C2E6E616D650A46524F4D204C61626F7261746F7279206C0A5748455245206C2E6C6162496420494E20280A |
+| 2026-12-05 12:05:39.723604 | 00:00:01.453376 |         1 |       1200000 | 0x53454C45435420434F554E54282A29204153206E436F6D706C657465642C0A202020202020204156472854494D455354414D504449464628484F5552 |
++----------------------------+-----------------+-----------+---------------+----------------------------------------------------------------------------------------------------------------------------+
+3 rows in set (0.00 sec)
+
+mysql> EXPLAIN SELECT *
+    -> FROM Reservation
+    -> WHERE resId = 654321;
++----+-------------+-------------+------------+-------+---------------+---------+---------+-------+------+----------+-------+
+| id | select_type | table       | partitions | type  | possible_keys | key     | key_len | ref   | rows | filtered | Extra |
++----+-------------+-------------+------------+-------+---------------+---------+---------+-------+------+----------+-------+
+|  1 | SIMPLE      | Reservation | NULL       | const | PRIMARY       | PRIMARY | 4       | const |    1 |   100.00 | NULL  |
++----+-------------+-------------+------------+-------+---------------+---------+---------+-------+------+----------+-------+
+1 row in set, 1 warning (0.01 sec)
+
+mysql> EXPLAIN SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++----+-------------+-------------+------------+------+---------------+------+---------+------+---------+----------+-------------+
+| id | select_type | table       | partitions | type | possible_keys | key  | key_len | ref  | rows    | filtered | Extra       |
++----+-------------+-------------+------------+------+---------------+------+---------+------+---------+----------+-------------+
+|  1 | SIMPLE      | Reservation | NULL       | ALL  | NULL          | NULL | NULL    | NULL | 1193649 |     1.11 | Using where |
++----+-------------+-------------+------------+------+---------------+------+---------+------+---------+----------+-------------+
+1 row in set, 1 warning (0.01 sec)
+
+mysql> EXPLAIN ANALYZE SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| EXPLAIN                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| -> Aggregate: count(0), avg(timestampdiff(HOUR,reservation.plannedStart,reservation.plannedEnd))  (cost=125021 rows=1) (actual time=1708..1708 rows=1 loops=1)
+    -> Filter: ((reservation.`status` = 'Completed') and (reservation.plannedStart >= TIMESTAMP'2026-09-01 00:00:00') and (reservation.plannedStart < TIMESTAMP'2026-10-01 00:00:00'))  (cost=123695 rows=13260) (actual time=0.932..1689 rows=27235 loops=1)
+        -> Table scan on Reservation  (cost=123695 rows=1.19e+6) (actual time=0.912..1282 rows=1.2e+6 loops=1)
+ |
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (1.72 sec)
+
+mysql> EXPLAIN SELECT resId, plannedStart, plannedEnd
+    -> FROM Reservation
+    -> WHERE madeByPid = 12345
+    ->   AND status = 'Approved'
+    ->   AND plannedStart >= '2026-11-20'
+    -> ORDER BY plannedStart;
++----+-------------+-------------+------------+------+---------------+-----------+---------+-------+------+----------+-----------------------------+
+| id | select_type | table       | partitions | type | possible_keys | key       | key_len | ref   | rows | filtered | Extra                       |
++----+-------------+-------------+------------+------+---------------+-----------+---------+-------+------+----------+-----------------------------+
+|  1 | SIMPLE      | Reservation | NULL       | ref  | madeByPid     | madeByPid | 4       | const |   43 |     3.33 | Using where; Using filesort |
++----+-------------+-------------+------------+------+---------------+-----------+---------+-------+------+----------+-----------------------------+
+1 row in set, 1 warning (0.00 sec)
+
+mysql> SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++------------+----------+
+| nCompleted | avgHours |
++------------+----------+
+|      27235 |  36.3532 |
++------------+----------+
+1 row in set (2.13 sec)
+
+mysql> 
+mysql> SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++------------+----------+
+| nCompleted | avgHours |
++------------+----------+
+|      27235 |  36.3532 |
++------------+----------+
+1 row in set (2.28 sec)
+
+mysql> SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++------------+----------+
+| nCompleted | avgHours |
++------------+----------+
+|      27235 |  36.3532 |
++------------+----------+
+1 row in set (2.27 sec)
+
+mysql> 
+mysql> SELECT l.labId, l.name, COUNT(DISTINCT r.resId) AS nReservations
+    -> FROM Reservation r
+    -> JOIN Reserves      v ON v.resId    = r.resId
+    -> JOIN EquipmentUnit u ON u.serialNo = v.serialNo
+    -> JOIN Laboratory    l ON l.labId    = u.labId
+    -> WHERE r.status = 'Completed'
+    ->   AND r.plannedStart >= '2026-09-01'
+    ->   AND r.plannedStart <  '2026-10-01'
+    -> GROUP BY l.labId, l.name
+    -> ORDER BY nReservations DESC;
++-------+--------------------+---------------+
+| labId | name               | nReservations |
++-------+--------------------+---------------+
+|    13 | Chemistry Lab 13   |           980 |
+|    20 | Robotics Lab 20    |           955 |
+|    32 | Agritech Lab 32    |           947 |
+|    15 | Computing Lab 15   |           934 |
+|    40 | Physics Lab 40     |           932 |
+|    35 | Computing Lab 35   |           930 |
+|    38 | Physics Lab 38     |           928 |
+|    12 | Biology Lab 12     |           926 |
+|    14 | Robotics Lab 14    |           920 |
+|     2 | Energy Lab 2       |           919 |
+|     4 | Energy Lab 4       |           912 |
+|     7 | Computing Lab 7    |           912 |
+|    11 | Materials Lab 11   |           909 |
+|    10 | Chemistry Lab 10   |           899 |
+|    28 | Materials Lab 28   |           895 |
+|    16 | Computing Lab 16   |           895 |
+|    18 | Materials Lab 18   |           893 |
+|    26 | Physics Lab 26     |           892 |
+|    29 | Physics Lab 29     |           884 |
+|     9 | Chemistry Lab 9    |           881 |
+|    19 | Computing Lab 19   |           880 |
+|    31 | Materials Lab 31   |           878 |
+|     1 | Physics Laboratory |           878 |
+|    17 | Computing Lab 17   |           877 |
+|    36 | Energy Lab 36      |           877 |
+|    23 | Energy Lab 23      |           877 |
+|    22 | Energy Lab 22      |           873 |
+|    30 | Biology Lab 30     |           871 |
+|     3 | Energy Lab 3       |           868 |
+|     8 | Chemistry Lab 8    |           848 |
+|     5 | Biology Lab 5      |           844 |
+|    39 | Energy Lab 39      |           844 |
+|    33 | Robotics Lab 33    |           839 |
+|    34 | Chemistry Lab 34   |           838 |
+|    37 | Chemistry Lab 37   |           838 |
+|    25 | Chemistry Lab 25   |           820 |
+|    27 | Materials Lab 27   |           815 |
+|     6 | Agritech Lab 6     |           814 |
+|    21 | Agritech Lab 21    |           800 |
+|    24 | Computing Lab 24   |           779 |
++-------+--------------------+---------------+
+40 rows in set (3.69 sec)
+
+mysql> SELECT l.labId, l.name, COUNT(DISTINCT r.resId) AS nReservations
+    -> FROM Reservation r
+    -> JOIN Reserves      v ON v.resId    = r.resId
+    -> JOIN EquipmentUnit u ON u.serialNo = v.serialNo
+    -> JOIN Laboratory    l ON l.labId    = u.labId
+    -> WHERE r.status = 'Completed'
+    ->   AND r.plannedStart >= '2026-09-01'
+    ->   AND r.plannedStart <  '2026-10-01'
+    -> GROUP BY l.labId, l.name
+    -> ORDER BY nReservations DESC;
++-------+--------------------+---------------+
+| labId | name               | nReservations |
++-------+--------------------+---------------+
+|    13 | Chemistry Lab 13   |           980 |
+|    20 | Robotics Lab 20    |           955 |
+|    32 | Agritech Lab 32    |           947 |
+|    15 | Computing Lab 15   |           934 |
+|    40 | Physics Lab 40     |           932 |
+|    35 | Computing Lab 35   |           930 |
+|    38 | Physics Lab 38     |           928 |
+|    12 | Biology Lab 12     |           926 |
+|    14 | Robotics Lab 14    |           920 |
+|     2 | Energy Lab 2       |           919 |
+|     4 | Energy Lab 4       |           912 |
+|     7 | Computing Lab 7    |           912 |
+|    11 | Materials Lab 11   |           909 |
+|    10 | Chemistry Lab 10   |           899 |
+|    28 | Materials Lab 28   |           895 |
+|    16 | Computing Lab 16   |           895 |
+|    18 | Materials Lab 18   |           893 |
+|    26 | Physics Lab 26     |           892 |
+|    29 | Physics Lab 29     |           884 |
+|     9 | Chemistry Lab 9    |           881 |
+|    19 | Computing Lab 19   |           880 |
+|    31 | Materials Lab 31   |           878 |
+|     1 | Physics Laboratory |           878 |
+|    17 | Computing Lab 17   |           877 |
+|    36 | Energy Lab 36      |           877 |
+|    23 | Energy Lab 23      |           877 |
+|    22 | Energy Lab 22      |           873 |
+|    30 | Biology Lab 30     |           871 |
+|     3 | Energy Lab 3       |           868 |
+|     8 | Chemistry Lab 8    |           848 |
+|     5 | Biology Lab 5      |           844 |
+|    39 | Energy Lab 39      |           844 |
+|    33 | Robotics Lab 33    |           839 |
+|    34 | Chemistry Lab 34   |           838 |
+|    37 | Chemistry Lab 37   |           838 |
+|    25 | Chemistry Lab 25   |           820 |
+|    27 | Materials Lab 27   |           815 |
+|     6 | Agritech Lab 6     |           814 |
+|    21 | Agritech Lab 21    |           800 |
+|    24 | Computing Lab 24   |           779 |
++-------+--------------------+---------------+
+40 rows in set (3.75 sec)
+
+mysql> SELECT l.labId, l.name, COUNT(DISTINCT r.resId) AS nReservations
+    -> FROM Reservation r
+    -> JOIN Reserves      v ON v.resId    = r.resId
+    -> JOIN EquipmentUnit u ON u.serialNo = v.serialNo
+    -> JOIN Laboratory    l ON l.labId    = u.labId
+    -> WHERE r.status = 'Completed'
+    ->   AND r.plannedStart >= '2026-09-01'
+    ->   AND r.plannedStart <  '2026-10-01'
+    -> GROUP BY l.labId, l.name
+    -> ORDER BY nReservations DESC;
++-------+--------------------+---------------+
+| labId | name               | nReservations |
++-------+--------------------+---------------+
+|    13 | Chemistry Lab 13   |           980 |
+|    20 | Robotics Lab 20    |           955 |
+|    32 | Agritech Lab 32    |           947 |
+|    15 | Computing Lab 15   |           934 |
+|    40 | Physics Lab 40     |           932 |
+|    35 | Computing Lab 35   |           930 |
+|    38 | Physics Lab 38     |           928 |
+|    12 | Biology Lab 12     |           926 |
+|    14 | Robotics Lab 14    |           920 |
+|     2 | Energy Lab 2       |           919 |
+|     4 | Energy Lab 4       |           912 |
+|     7 | Computing Lab 7    |           912 |
+|    11 | Materials Lab 11   |           909 |
+|    10 | Chemistry Lab 10   |           899 |
+|    28 | Materials Lab 28   |           895 |
+|    16 | Computing Lab 16   |           895 |
+|    18 | Materials Lab 18   |           893 |
+|    26 | Physics Lab 26     |           892 |
+|    29 | Physics Lab 29     |           884 |
+|     9 | Chemistry Lab 9    |           881 |
+|    19 | Computing Lab 19   |           880 |
+|    31 | Materials Lab 31   |           878 |
+|     1 | Physics Laboratory |           878 |
+|    17 | Computing Lab 17   |           877 |
+|    36 | Energy Lab 36      |           877 |
+|    23 | Energy Lab 23      |           877 |
+|    22 | Energy Lab 22      |           873 |
+|    30 | Biology Lab 30     |           871 |
+|     3 | Energy Lab 3       |           868 |
+|     8 | Chemistry Lab 8    |           848 |
+|     5 | Biology Lab 5      |           844 |
+|    39 | Energy Lab 39      |           844 |
+|    33 | Robotics Lab 33    |           839 |
+|    34 | Chemistry Lab 34   |           838 |
+|    37 | Chemistry Lab 37   |           838 |
+|    25 | Chemistry Lab 25   |           820 |
+|    27 | Materials Lab 27   |           815 |
+|     6 | Agritech Lab 6     |           814 |
+|    21 | Agritech Lab 21    |           800 |
+|    24 | Computing Lab 24   |           779 |
++-------+--------------------+---------------+
+40 rows in set (3.82 sec)
+
+mysql> CREATE INDEX ix_status ON Reservation ( status ) ;
+Query OK, 0 rows affected (9.24 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> explain SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++----+-------------+-------------+------------+------+---------------+-----------+---------+-------+--------+----------+-------------+
+| id | select_type | table       | partitions | type | possible_keys | key       | key_len | ref   | rows   | filtered | Extra       |
++----+-------------+-------------+------------+------+---------------+-----------+---------+-------+--------+----------+-------------+
+|  1 | SIMPLE      | Reservation | NULL       | ref  | ix_status     | ix_status | 82      | const | 596824 |    11.11 | Using where |
++----+-------------+-------------+------------+------+---------------+-----------+---------+-------+--------+----------+-------------+
+1 row in set, 1 warning (0.00 sec)
+
+mysql> ^C
+mysql> SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++------------+----------+
+| nCompleted | avgHours |
++------------+----------+
+|      27235 |  36.3532 |
++------------+----------+
+1 row in set (8.73 sec)
+
+mysql> SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++------------+----------+
+| nCompleted | avgHours |
++------------+----------+
+|      27235 |  36.3532 |
++------------+----------+
+1 row in set (9.92 sec)
+
+mysql> SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++------------+----------+
+| nCompleted | avgHours |
++------------+----------+
+|      27235 |  36.3532 |
++------------+----------+
+1 row in set (10.35 sec)
+
+mysql> SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01'   
+    -> ;
++------------+----------+
+| nCompleted | avgHours |
++------------+----------+
+|      27235 |  36.3532 |
++------------+----------+
+1 row in set (7.22 sec)
+
+mysql> SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++------------+----------+
+| nCompleted | avgHours |
++------------+----------+
+|      27235 |  36.3532 |
++------------+----------+
+1 row in set (7.51 sec)
+
+mysql> SELECT COUNT(*) AS nCompleted;
++------------+
+| nCompleted |
++------------+
+|          1 |
++------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT COUNT(*) AS nCompleted,
+    ->         AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation FORCE INDEX(ix_status)
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++------------+----------+
+| nCompleted | avgHours |
++------------+----------+
+|      27235 |  36.3532 |
++------------+----------+
+1 row in set (7.24 sec)
+
+mysql> SELECT status, COUNT(*) FROM Reservation GROUP BY
+    -> status;
++-----------+----------+
+| status    | COUNT(*) |
++-----------+----------+
+| Approved  |   218070 |
+| Cancelled |   120193 |
+| Completed |   622049 |
+| Pending   |   120284 |
+| Rejected  |   119404 |
++-----------+----------+
+5 rows in set (1.09 sec)
+
+mysql> SELECT COUNT(*) AS nCompleted,
+    ->          AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation IGNORE INDEX(ix_status)
+    -> WHERE status = 'Completed'
+    ->  AND plannedStart >= '2026-09-01'
+    ->  AND plannedStart <  '2026-10-01';
++------------+----------+
+| nCompleted | avgHours |
++------------+----------+
+|      27235 |  36.3532 |
++------------+----------+
+1 row in set (3.44 sec)
+
+mysql> ANALYZE TABLE Reservation;
++-----------------------+---------+----------+----------+
+| Table                 | Op      | Msg_type | Msg_text |
++-----------------------+---------+----------+----------+
+| rlms_perf.reservation | analyze | status   | OK       |
++-----------------------+---------+----------+----------+
+1 row in set (0.16 sec)
+
+mysql> EXPLAIN SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++----+-------------+-------------+------------+------+---------------+-----------+---------+-------+--------+----------+-------------+
+| id | select_type | table       | partitions | type | possible_keys | key       | key_len | ref   | rows   | filtered | Extra       |
++----+-------------+-------------+------------+------+---------------+-----------+---------+-------+--------+----------+-------------+
+|  1 | SIMPLE      | Reservation | NULL       | ref  | ix_status     | ix_status | 82      | const | 597445 |    11.11 | Using where |
++----+-------------+-------------+------------+------+---------------+-----------+---------+-------+--------+----------+-------------+
+1 row in set, 1 warning (0.00 sec)
+
+mysql> DROP INDEX ix_status on Reservation;
+Query OK, 0 rows affected (0.08 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> CREATE INDEX comp_idx1 ON Reservation (status, plannedStart);
+Query OK, 0 rows affected (11.54 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> EXPLAIN ^C
+mysql> EXPLAIN SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++----+-------------+-------------+------------+-------+---------------+-----------+---------+------+-------+----------+-----------------------+
+| id | select_type | table       | partitions | type  | possible_keys | key       | key_len | ref  | rows  | filtered | Extra                 |
++----+-------------+-------------+------------+-------+---------------+-----------+---------+------+-------+----------+-----------------------+
+|  1 | SIMPLE      | Reservation | NULL       | range | comp_idx1     | comp_idx1 | 86      | NULL | 50722 |   100.00 | Using index condition |
++----+-------------+-------------+------------+-------+---------------+-----------+---------+------+-------+----------+-----------------------+
+1 row in set, 1 warning (0.02 sec)
+
+mysql> EXPLAIN ANALYZE SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| EXPLAIN                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| -> Aggregate: count(0), avg(timestampdiff(HOUR,reservation.plannedStart,reservation.plannedEnd))  (cost=48169 rows=1) (actual time=1400..1400 rows=1 loops=1)
+    -> Index range scan on Reservation using comp_idx1 over (status = 'Completed' AND '2026-09-01 00:00:00' <= plannedStart < '2026-10-01 00:00:00'), with index condition: ((reservation.`status` = 'Completed') and (reservation.plannedStart >= TIMESTAMP'2026-09-01 00:00:00') and (reservation.plannedStart < TIMESTAMP'2026-10-01 00:00:00'))  (cost=43097 rows=50722) (actual time=24.3..1389 rows=27235 loops=1)
+ |
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (1.40 sec)
+
+mysql> SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++------------+----------+
+| nCompleted | avgHours |
++------------+----------+
+|      27235 |  36.3532 |
++------------+----------+
+1 row in set (2.04 sec)
+
+mysql> 
+mysql> SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++------------+----------+
+| nCompleted | avgHours |
++------------+----------+
+|      27235 |  36.3532 |
++------------+----------+
+1 row in set (0.78 sec)
+
+mysql> SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++------------+----------+
+| nCompleted | avgHours |
++------------+----------+
+|      27235 |  36.3532 |
++------------+----------+
+1 row in set (0.89 sec)
+
+mysql> DROP INDEX comp_idx1 ON Reservation;
+Query OK, 0 rows affected (0.07 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> CREATE INDEX comp_idx2 ON RESERVATION(plannedStart, status);
+Query OK, 0 rows affected (9.70 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> EXPLAIN SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++----+-------------+-------------+------------+-------+---------------+-----------+---------+------+-------+----------+-----------------------+
+| id | select_type | table       | partitions | type  | possible_keys | key       | key_len | ref  | rows  | filtered | Extra                 |
++----+-------------+-------------+------------+-------+---------------+-----------+---------+------+-------+----------+-----------------------+
+|  1 | SIMPLE      | Reservation | NULL       | range | comp_idx2     | comp_idx2 | 86      | NULL | 91644 |    10.00 | Using index condition |
++----+-------------+-------------+------------+-------+---------------+-----------+---------+------+-------+----------+-----------------------+
+1 row in set, 1 warning (0.02 sec)
+
+mysql> EXPLAIN ANALYZE SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| EXPLAIN                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| -> Aggregate: count(0), avg(timestampdiff(HOUR,reservation.plannedStart,reservation.plannedEnd))  (cost=68519 rows=1) (actual time=2220..2220 rows=1 loops=1)
+    -> Index range scan on Reservation using comp_idx2 over ('2026-09-01 00:00:00' <= plannedStart <= '2026-10-01 00:00:00' AND 'Completed' <= status), with index condition: ((reservation.`status` = 'Completed') and (reservation.plannedStart >= TIMESTAMP'2026-09-01 00:00:00') and (reservation.plannedStart < TIMESTAMP'2026-10-01 00:00:00'))  (cost=59354 rows=91644) (actual time=22.7..2187 rows=27235 loops=1)
+ |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (2.22 sec)
+
+mysql> SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++------------+----------+
+| nCompleted | avgHours |
++------------+----------+
+|      27235 |  36.3532 |
++------------+----------+
+1 row in set (0.55 sec)
+
+mysql> SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++------------+----------+
+| nCompleted | avgHours |
++------------+----------+
+|      27235 |  36.3532 |
++------------+----------+
+1 row in set (0.77 sec)
+
+mysql> SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++------------+----------+
+| nCompleted | avgHours |
++------------+----------+
+|      27235 |  36.3532 |
++------------+----------+
+1 row in set (0.57 sec)
+
+mysql> DROP INDEX comp_idx2 ON Reservation;
+Query OK, 0 rows affected (0.05 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> CREATE INDEX ix_cover
+    -> ON Reservation ( status , plannedStart , plannedEnd ) ;
+Query OK, 0 rows affected (12.43 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> EXPLAIN SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++----+-------------+-------------+------------+-------+---------------+----------+---------+------+-------+----------+--------------------------+
+| id | select_type | table       | partitions | type  | possible_keys | key      | key_len | ref  | rows  | filtered | Extra                    |
++----+-------------+-------------+------------+-------+---------------+----------+---------+------+-------+----------+--------------------------+
+|  1 | SIMPLE      | Reservation | NULL       | range | ix_cover      | ix_cover | 86      | NULL | 53936 |   100.00 | Using where; Using index |
++----+-------------+-------------+------------+-------+---------------+----------+---------+------+-------+----------+--------------------------+
+1 row in set, 1 warning (0.00 sec)
+
+mysql> 
+mysql> SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++------------+----------+
+| nCompleted | avgHours |
++------------+----------+
+|      27235 |  36.3532 |
++------------+----------+
+1 row in set (0.07 sec)
+
+mysql> SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++------------+----------+
+| nCompleted | avgHours |
++------------+----------+
+|      27235 |  36.3532 |
++------------+----------+
+1 row in set (0.07 sec)
+
+mysql> SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++------------+----------+
+| nCompleted | avgHours |
++------------+----------+
+|      27235 |  36.3532 |
++------------+----------+
+1 row in set (0.07 sec)
+
+mysql> SHOW VARIABLES LIKE 'innodb_buffer_pool_size';
++-------------------------+-----------+
+| Variable_name           | Value     |
++-------------------------+-----------+
+| innodb_buffer_pool_size | 134217728 |
++-------------------------+-----------+
+1 row in set (0.01 sec)
+
+mysql> SELECT index_name ,
+    -> ROUND ( SUM ( stat_value ) * 16384 / 1048576) AS sizeMB
+    -> FROM mysql . innodb_index_stats
+    -> WHERE database_name = ’ rlms_perf ’
+    -> AND table_name = ’ Reservation ’
+    -> AND stat_name = ’ size ’
+    -> GROUP BY index_name ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '? rlms_perf ?
+AND table_name = ? Reservation ?
+AND stat_name = ? size ?
+GROUP BY' at line 4
+mysql> SELECT index_name,
+    ->          ROUND(SUM(stat_value)*16384/1048576) AS sizeMB
+    -> FROM mysql.innodb_index_stats
+    -> WHERE database_name = 'rlms_perf'
+    ->  AND table_name = 'Reservation'
+    ->  AND stat_name = 'size'
+    -> GROUP BY index_name;
+Empty set (0.02 sec)
+
+mysql> SELECT index_name, ROUND(SUM(stat_value)*16384/1048576) AS sizeMB
+    -> FROM mysql.inoodb_index_stats
+    -> WHERE database_name = 'rlms_perf' AND table_name = 'reservation' AND stat_name = 'size'
+    -> GROUP BY index_name;
+ERROR 1146 (42S02): Table 'mysql.inoodb_index_stats' doesn't exist
+mysql> SELECT index_name, ROUND(SUM(stat_value)*16384/1048576) AS sizeMB
+    -> FROM mysql.innodb_index_stats
+    -> WHERE database_name = 'rlms_perf' AND table_name = 'reservation' AND stat_name = 'size'
+    -> GROUP BY index_name;
++-------------+--------+
+| index_name  | sizeMB |
++-------------+--------+
+| PRIMARY     |     98 |
+| approverPid |     29 |
+| ix_cover    |     37 |
+| madeByPid   |     27 |
+| projectCode |     40 |
++-------------+--------+
+5 rows in set (0.00 sec)
+
+mysql> sudo service mysql restart
+    -> systemctl restart
+    -> mysql
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'sudo service mysql restart
+systemctl restart
+mysql' at line 1
+mysql> sudo service mysql restart;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'sudo service mysql restart' at line 1
+mysql> Restart-Service MySQL80;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-Service MySQL80' at line 1
+mysql> Restart-Service MySQL80
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-Service MySQL80' at line 1
+mysql> Get-Service *mysql*
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-Service *mysql*' at line 1
+mysql> Get-Service *mysql*;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-Service *mysql*' at line 1
+mysql> & "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p --local-infile=1
+    -> ;   
+ERROR 2013 (HY000): Lost connection to MySQL server during query
+No connection. Trying to reconnect...
+Connection id:    8
+Current database: rlms_perf
+
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '& "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p --local-inf' at line 1
+mysql> exit;
+Bye
+(base) PS C:\Users\malak\OneDrive\Desktop\S3 program\db_lab8> & "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p --local-infile=1
+Enter password: ****
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 9
+Server version: 8.0.46 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> SET GLOBAL local_infile = 1;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> USE rlms_perf;
+Database changed
+mysql> SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++------------+----------+
+| nCompleted | avgHours |
++------------+----------+
+|      27235 |  36.3532 |
++------------+----------+
+1 row in set (0.10 sec)
+
+mysql> SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++------------+----------+
+| nCompleted | avgHours |
++------------+----------+
+|      27235 |  36.3532 |
++------------+----------+
+1 row in set (0.07 sec)
+
+mysql> SELECT COUNT (*)
+    -> FROM information_schema . INNODB_BUFFER_PAGE
+    -> WHERE INDEX_NAME = 'ix_cover';
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '*)
+FROM information_schema . INNODB_BUFFER_PAGE
+WHERE INDEX_NAME = 'ix_cover'' at line 1
+mysql> SELECT COUNT(*)
+    -> FROM information_schema.INNODB_BUFFER_PAGE
+    -> WHERE INDEX_NAME = 'ix_cover';
++----------+
+| COUNT(*) |
++----------+
+|      861 |
++----------+
+1 row in set (0.09 sec)
+
+mysql> SELECT COUNT(*)
+    -> FROM information_schema.INNODB_BUFFER_PAGE
+    -> WHERE INDEX_NAME = 'ix_cover';
++----------+
+| COUNT(*) |
++----------+
+|      861 |
++----------+
+1 row in set (0.05 sec)
+
+mysql> SELECT COUNT(*)
+    -> FROM information_schema.INNODB_BUFFER_PAGE
+    -> WHERE INDEX_NAME = 'ix_cover';
++----------+
+| COUNT(*) |
++----------+
+|      861 |
++----------+
+1 row in set (0.05 sec)
+
+mysql> SELECT l.labId, l.name, COUNT(DISTINCT r.resId) AS nReservations
+    -> FROM Reservation r
+    -> JOIN Reserves      v ON v.resId    = r.resId
+    -> JOIN EquipmentUnit u ON u.serialNo = v.serialNo
+    -> JOIN Laboratory    l ON l.labId    = u.labId
+    -> WHERE r.status = 'Completed'
+    ->   AND r.plannedStart >= '2026-09-01'
+    ->   AND r.plannedStart <  '2026-10-01'
+    -> GROUP BY l.labId, l.name
+    -> ORDER BY nReservations DESC;
++-------+--------------------+---------------+
+| labId | name               | nReservations |
++-------+--------------------+---------------+
+|    13 | Chemistry Lab 13   |           980 |
+|    20 | Robotics Lab 20    |           955 |
+|    32 | Agritech Lab 32    |           947 |
+|    15 | Computing Lab 15   |           934 |
+|    40 | Physics Lab 40     |           932 |
+|    35 | Computing Lab 35   |           930 |
+|    38 | Physics Lab 38     |           928 |
+|    12 | Biology Lab 12     |           926 |
+|    14 | Robotics Lab 14    |           920 |
+|     2 | Energy Lab 2       |           919 |
+|     4 | Energy Lab 4       |           912 |
+|     7 | Computing Lab 7    |           912 |
+|    11 | Materials Lab 11   |           909 |
+|    10 | Chemistry Lab 10   |           899 |
+|    28 | Materials Lab 28   |           895 |
+|    16 | Computing Lab 16   |           895 |
+|    18 | Materials Lab 18   |           893 |
+|    26 | Physics Lab 26     |           892 |
+|    29 | Physics Lab 29     |           884 |
+|     9 | Chemistry Lab 9    |           881 |
+|    19 | Computing Lab 19   |           880 |
+|    31 | Materials Lab 31   |           878 |
+|     1 | Physics Laboratory |           878 |
+|    17 | Computing Lab 17   |           877 |
+|    36 | Energy Lab 36      |           877 |
+|    23 | Energy Lab 23      |           877 |
+|    22 | Energy Lab 22      |           873 |
+|    30 | Biology Lab 30     |           871 |
+|     3 | Energy Lab 3       |           868 |
+|     8 | Chemistry Lab 8    |           848 |
+|     5 | Biology Lab 5      |           844 |
+|    39 | Energy Lab 39      |           844 |
+|    33 | Robotics Lab 33    |           839 |
+|    34 | Chemistry Lab 34   |           838 |
+|    37 | Chemistry Lab 37   |           838 |
+|    25 | Chemistry Lab 25   |           820 |
+|    27 | Materials Lab 27   |           815 |
+|     6 | Agritech Lab 6     |           814 |
+|    21 | Agritech Lab 21    |           800 |
+|    24 | Computing Lab 24   |           779 |
++-------+--------------------+---------------+
+40 rows in set (3.26 sec)
+
+mysql> SELECT l.labId, l.name, COUNT(DISTINCT r.resId) AS nReservations
+    -> FROM Reservation r
+    -> JOIN Reserves      v ON v.resId    = r.resId
+    -> JOIN EquipmentUnit u ON u.serialNo = v.serialNo
+    -> JOIN Laboratory    l ON l.labId    = u.labId
+    -> WHERE r.status = 'Completed'
+    ->   AND r.plannedStart >= '2026-09-01'
+    ->   AND r.plannedStart <  '2026-10-01'
+    -> GROUP BY l.labId, l.name
+    -> ORDER BY nReservations DESC;
++-------+--------------------+---------------+
+| labId | name               | nReservations |
++-------+--------------------+---------------+
+|    13 | Chemistry Lab 13   |           980 |
+|    20 | Robotics Lab 20    |           955 |
+|    32 | Agritech Lab 32    |           947 |
+|    15 | Computing Lab 15   |           934 |
+|    40 | Physics Lab 40     |           932 |
+|    35 | Computing Lab 35   |           930 |
+|    38 | Physics Lab 38     |           928 |
+|    12 | Biology Lab 12     |           926 |
+|    14 | Robotics Lab 14    |           920 |
+|     2 | Energy Lab 2       |           919 |
+|     4 | Energy Lab 4       |           912 |
+|     7 | Computing Lab 7    |           912 |
+|    11 | Materials Lab 11   |           909 |
+|    10 | Chemistry Lab 10   |           899 |
+|    28 | Materials Lab 28   |           895 |
+|    16 | Computing Lab 16   |           895 |
+|    18 | Materials Lab 18   |           893 |
+|    26 | Physics Lab 26     |           892 |
+|    29 | Physics Lab 29     |           884 |
+|     9 | Chemistry Lab 9    |           881 |
+|    19 | Computing Lab 19   |           880 |
+|    31 | Materials Lab 31   |           878 |
+|     1 | Physics Laboratory |           878 |
+|    17 | Computing Lab 17   |           877 |
+|    36 | Energy Lab 36      |           877 |
+|    23 | Energy Lab 23      |           877 |
+|    22 | Energy Lab 22      |           873 |
+|    30 | Biology Lab 30     |           871 |
+|     3 | Energy Lab 3       |           868 |
+|     8 | Chemistry Lab 8    |           848 |
+|     5 | Biology Lab 5      |           844 |
+|    39 | Energy Lab 39      |           844 |
+|    33 | Robotics Lab 33    |           839 |
+|    34 | Chemistry Lab 34   |           838 |
+|    37 | Chemistry Lab 37   |           838 |
+|    25 | Chemistry Lab 25   |           820 |
+|    27 | Materials Lab 27   |           815 |
+|     6 | Agritech Lab 6     |           814 |
+|    21 | Agritech Lab 21    |           800 |
+|    24 | Computing Lab 24   |           779 |
++-------+--------------------+---------------+
+40 rows in set (0.66 sec)
+
+mysql> SELECT l.labId, l.name, COUNT(DISTINCT r.resId) AS nReservations
+    -> FROM Reservation r
+    -> JOIN Reserves      v ON v.resId    = r.resId
+    -> JOIN EquipmentUnit u ON u.serialNo = v.serialNo
+    -> JOIN Laboratory    l ON l.labId    = u.labId
+    -> WHERE r.status = 'Completed'
+    ->   AND r.plannedStart >= '2026-09-01'
+    ->   AND r.plannedStart <  '2026-10-01'
+    -> GROUP BY l.labId, l.name
+    -> ORDER BY nReservations DESC;
++-------+--------------------+---------------+
+| labId | name               | nReservations |
++-------+--------------------+---------------+
+|    13 | Chemistry Lab 13   |           980 |
+|    20 | Robotics Lab 20    |           955 |
+|    32 | Agritech Lab 32    |           947 |
+|    15 | Computing Lab 15   |           934 |
+|    40 | Physics Lab 40     |           932 |
+|    35 | Computing Lab 35   |           930 |
+|    38 | Physics Lab 38     |           928 |
+|    12 | Biology Lab 12     |           926 |
+|    14 | Robotics Lab 14    |           920 |
+|     2 | Energy Lab 2       |           919 |
+|     4 | Energy Lab 4       |           912 |
+|     7 | Computing Lab 7    |           912 |
+|    11 | Materials Lab 11   |           909 |
+|    10 | Chemistry Lab 10   |           899 |
+|    28 | Materials Lab 28   |           895 |
+|    16 | Computing Lab 16   |           895 |
+|    18 | Materials Lab 18   |           893 |
+|    26 | Physics Lab 26     |           892 |
+|    29 | Physics Lab 29     |           884 |
+|     9 | Chemistry Lab 9    |           881 |
+|    19 | Computing Lab 19   |           880 |
+|    31 | Materials Lab 31   |           878 |
+|     1 | Physics Laboratory |           878 |
+|    17 | Computing Lab 17   |           877 |
+|    36 | Energy Lab 36      |           877 |
+|    23 | Energy Lab 23      |           877 |
+|    22 | Energy Lab 22      |           873 |
+|    30 | Biology Lab 30     |           871 |
+|     3 | Energy Lab 3       |           868 |
+|     8 | Chemistry Lab 8    |           848 |
+|     5 | Biology Lab 5      |           844 |
+|    39 | Energy Lab 39      |           844 |
+|    33 | Robotics Lab 33    |           839 |
+|    34 | Chemistry Lab 34   |           838 |
+|    37 | Chemistry Lab 37   |           838 |
+|    25 | Chemistry Lab 25   |           820 |
+|    27 | Materials Lab 27   |           815 |
+|     6 | Agritech Lab 6     |           814 |
+|    21 | Agritech Lab 21    |           800 |
+|    24 | Computing Lab 24   |           779 |
++-------+--------------------+---------------+
+40 rows in set (0.82 sec)
+
+mysql> EXPLAIN SELECT l.labId, l.name, COUNT(DISTINCT r.resId) AS nReservations
+    -> FROM Reservation r
+    -> JOIN Reserves      v ON v.resId    = r.resId
+    -> JOIN EquipmentUnit u ON u.serialNo = v.serialNo
+    -> JOIN Laboratory    l ON l.labId    = u.labId
+    -> WHERE r.status = 'Completed'
+    ->   AND r.plannedStart >= '2026-09-01'
+    ->   AND r.plannedStart <  '2026-10-01'
+    -> GROUP BY l.labId, l.name
+    -> ORDER BY nReservations DESC;
++----+-------------+-------+------------+--------+------------------+----------+---------+----------------------+-------+----------+-----------------------------------------------------------+
+| id | select_type | table | partitions | type   | possible_keys    | key      | key_len | ref                  | rows  | filtered | Extra                                                     |
++----+-------------+-------+------------+--------+------------------+----------+---------+----------------------+-------+----------+-----------------------------------------------------------+
+|  1 | SIMPLE      | r     | NULL       | range  | PRIMARY,ix_cover | ix_cover | 86      | NULL                 | 53936 |   100.00 | Using where; Using index; Using temporary; Using filesort |
+|  1 | SIMPLE      | v     | NULL       | ref    | PRIMARY,serialNo | PRIMARY  | 4       | rlms_perf.r.resId    |     1 |   100.00 | Using index                                               |
+|  1 | SIMPLE      | u     | NULL       | eq_ref | PRIMARY,labId    | PRIMARY  | 402     | rlms_perf.v.serialNo |     1 |   100.00 | NULL                                                      |
+|  1 | SIMPLE      | l     | NULL       | eq_ref | PRIMARY          | PRIMARY  | 4       | rlms_perf.u.labId    |     1 |   100.00 | NULL                                                      |
++----+-------------+-------+------------+--------+------------------+----------+---------+----------------------+-------+----------+-----------------------------------------------------------+
+4 rows in set, 1 warning (0.00 sec)
+
+mysql> explain SELECT l.labId, l.name, COUNT(DISTINCT r.resId) AS nReservations
+    -> FROM Reservation r
+    -> JOIN Reserves      v ON v.resId    = r.resId
+    -> JOIN EquipmentUnit u ON u.serialNo = v.serialNo
+    -> JOIN Laboratory    l ON l.labId    = u.labId
+    -> WHERE r.status = 'Completed'
+    ->   AND r.plannedStart >= '2026-09-01'
+    ->   AND r.plannedStart <  '2026-10-01'
+    -> GROUP BY l.labId, l.name
+    -> ORDER BY nReservations DESC;
++----+-------------+-------+------------+--------+------------------+----------+---------+----------------------+-------+----------+-----------------------------------------------------------+
+| id | select_type | table | partitions | type   | possible_keys    | key      | key_len | ref                  | rows  | filtered | Extra                                                     |
++----+-------------+-------+------------+--------+------------------+----------+---------+----------------------+-------+----------+-----------------------------------------------------------+
+|  1 | SIMPLE      | r     | NULL       | range  | PRIMARY,ix_cover | ix_cover | 86      | NULL                 | 53936 |   100.00 | Using where; Using index; Using temporary; Using filesort |
+|  1 | SIMPLE      | v     | NULL       | ref    | PRIMARY,serialNo | PRIMARY  | 4       | rlms_perf.r.resId    |     1 |   100.00 | Using index                                               |
+|  1 | SIMPLE      | u     | NULL       | eq_ref | PRIMARY,labId    | PRIMARY  | 402     | rlms_perf.v.serialNo |     1 |   100.00 | NULL                                                      |
+|  1 | SIMPLE      | l     | NULL       | eq_ref | PRIMARY          | PRIMARY  | 4       | rlms_perf.u.labId    |     1 |   100.00 | NULL                                                      |
++----+-------------+-------+------------+--------+------------------+----------+---------+----------------------+-------+----------+-----------------------------------------------------------+
+4 rows in set, 1 warning (0.00 sec)
+
+mysql> explain SELECT DISTINCT l.name
+    -> FROM Laboratory l
+    -> WHERE l.labId IN (
+    ->     SELECT u.labId
+    ->     FROM EquipmentUnit u
+    ->     WHERE u.serialNo IN (
+    ->         SELECT v.serialNo
+    ->         FROM Reserves v
+    ->         WHERE v.resId IN (
+    ->             SELECT r.resId
+    ->             FROM Reservation r
+    ->             WHERE r.status = 'Completed'
+    ->               AND r.plannedStart >= '2026-09-01'
+    ->               AND r.plannedStart <  '2026-10-01')));
++----+--------------+-------------+------------+--------+---------------------+---------------------+---------+----------------------+-------+----------+--------------------------+
+| id | select_type  | table       | partitions | type   | possible_keys       | key                 | key_len | ref                  | rows  | filtered | Extra                    |
++----+--------------+-------------+------------+--------+---------------------+---------------------+---------+----------------------+-------+----------+--------------------------+
+|  1 | SIMPLE       | l           | NULL       | ALL    | PRIMARY             | NULL                | NULL    | NULL                 |    40 |   100.00 | Using temporary          |
+|  1 | SIMPLE       | <subquery2> | NULL       | eq_ref | <auto_distinct_key> | <auto_distinct_key> | 4       | rlms_perf.l.labId    |     1 |   100.00 | NULL                     |
+|  2 | MATERIALIZED | r           | NULL       | range  | PRIMARY,ix_cover    | ix_cover            | 86      | NULL                 | 53936 |   100.00 | Using where; Using index |
+|  2 | MATERIALIZED | v           | NULL       | ref    | PRIMARY,serialNo    | PRIMARY             | 4       | rlms_perf.r.resId    |     1 |   100.00 | Using index              |
+|  2 | MATERIALIZED | u           | NULL       | eq_ref | PRIMARY,labId       | PRIMARY             | 402     | rlms_perf.v.serialNo |     1 |   100.00 | NULL                     |
++----+--------------+-------------+------------+--------+---------------------+---------------------+---------+----------------------+-------+----------+--------------------------+
+5 rows in set, 1 warning (0.00 sec)
+
+mysql> ^C
+mysql> EXPALIN FORMAT=TREE SELECT DISTINCT l.name
+    -> FROM Laboratory l
+    -> WHERE l.labId IN (
+    ->     SELECT u.labId
+    ->     FROM EquipmentUnit u
+    ->     WHERE u.serialNo IN (
+    ->         SELECT v.serialNo
+    ->         FROM Reserves v
+    ->         WHERE v.resId IN (
+    ->             SELECT r.resId
+    ->             FROM Reservation r
+    ->             WHERE r.status = 'Completed'
+    ->               AND r.plannedStart >= '2026-09-01'
+    ->               AND r.plannedStart <  '2026-10-01')));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'EXPALIN FORMAT=TREE SELECT DISTINCT l.name
+FROM Laboratory l
+WHERE l.labId IN (
+' at line 1
+mysql> EXPLAIN FORMAT=TREE SELECT DISTINCT l.name
+    -> FROM Laboratory l
+    -> WHERE l.labId IN (
+    ->     SELECT u.labId
+    ->     FROM EquipmentUnit u
+    ->     WHERE u.serialNo IN (
+    ->         SELECT v.serialNo
+    ->         FROM Reserves v
+    ->         WHERE v.resId IN (
+    ->             SELECT r.resId
+    ->             FROM Reservation r
+    ->             WHERE r.status = 'Completed'
+    ->               AND r.plannedStart >= '2026-09-01'
+    ->               AND r.plannedStart <  '2026-10-01')));
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| EXPLAIN                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| -> Table scan on <temporary>  (cost=559959..594958 rows=2.8e+6)
+    -> Temporary table with deduplication  (cost=559959..559959 rows=2.8e+6)
+        -> Nested loop inner join  (cost=279984 rows=2.8e+6)
+            -> Table scan on l  (cost=4.25 rows=40)
+            -> Single-row index lookup on <subquery2> using <auto_distinct_key> (labId=l.labId)  (cost=63563..63563 rows=1)
+                -> Materialize with deduplication  (cost=63563..63563 rows=69994)
+                    -> Nested loop inner join  (cost=56564 rows=69994)
+                        -> Nested loop inner join  (cost=32066 rows=69994)
+                            -> Filter: ((r.`status` = 'Completed') and (r.plannedStart >= TIMESTAMP'2026-09-01 00:00:00') and (r.plannedStart < TIMESTAMP'2026-10-01 00:00:00'))  (cost=11204 rows=53936)
+                                -> Covering index range scan on r using ix_cover over (status = 'Completed' AND '2026-09-01 00:00:00' <= plannedStart < '2026-10-01 00:00:00')  (cost=11204 rows=53936)
+                            -> Covering index lookup on v using PRIMARY (resId=r.resId)  (cost=0.257 rows=1.3)
+                        -> Single-row index lookup on u using PRIMARY (serialNo=v.serialNo)  (cost=0.25 rows=1)
+ |
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+1 row in set (0.00 sec)
+
+
+mysql> CREATE TABLE ReservationP (
+    ->     resId        INT PRIMARY KEY,
+    ->     submissionTS TIMESTAMP    NOT NULL,
+    ->     plannedStart DATETIME     NOT NULL,
+    ->     plannedEnd   TIMESTAMP    NOT NULL,
+    ->     purpose      VARCHAR(255) NOT NULL,
+    ->     status       VARCHAR(20)  NOT NULL DEFAULT 'Pending',
+    ->     madeByPid    INT          NOT NULL,
+    ->     projectCode  VARCHAR(50)  NOT NULL,
+    ->     approverPid  INT,
+    ->     FOREIGN KEY (madeByPid)   REFERENCES Person(pid),
+    ->     FOREIGN KEY (projectCode) REFERENCES ResearchProject(code),
+    ->     FOREIGN KEY (approverPid) REFERENCES Person(pid) ON DELETE SET NULL
+    -> )
+    -> PARTITION BY RANGE COLUMNS (plannedStart) (
+    ->     PARTITION p2025q1 VALUES LESS THAN ('2025-04-01'),
+    ->     PARTITION p2025q2 VALUES LESS THAN ('2025-07-01'),
+    ->     PARTITION p2025q3 VALUES LESS THAN ('2025-10-01'),
+    ->     PARTITION p2025q4 VALUES LESS THAN ('2026-01-01'),
+    ->     PARTITION p2026q1 VALUES LESS THAN ('2026-04-01'),
+    ->     PARTITION p2026q2 VALUES LESS THAN ('2026-07-01'),
+    ->     PARTITION p2026q3 VALUES LESS THAN ('2026-10-01'),
+    ->     PARTITION p2026q4 VALUES LESS THAN ('2027-01-01'),
+    ->     PARTITION pmax    VALUES LESS THAN (MAXVALUE)
+    -> );
+ERROR 2013 (HY000): Lost connection to MySQL server during query
+No connection. Trying to reconnect...
+Connection id:    10
+Current database: rlms_perf
+
+ERROR 1506 (HY000): Foreign keys are not yet supported in conjunction with partitioning
+mysql> CREATE TABLE ReservationP (
+    ->     resId        INT          NOT NULL,
+    ->     submissionTS TIMESTAMP    NOT NULL,
+    ->     plannedStart DATETIME     NOT NULL,
+    ->     plannedEnd   TIMESTAMP    NOT NULL,
+    ->     purpose      VARCHAR(255) NOT NULL,
+    ->     status       VARCHAR(20)  NOT NULL DEFAULT 'Pending',
+    ->     madeByPid    INT          NOT NULL,
+    ->     projectCode  VARCHAR(50)  NOT NULL,
+    ->     approverPid  INT,
+    ->     PRIMARY KEY (resId, plannedStart),
+    ->     FOREIGN KEY (madeByPid)   REFERENCES Person(pid),
+    ->     FOREIGN KEY (projectCode) REFERENCES ResearchProject(code),
+    ->     FOREIGN KEY (approverPid) REFERENCES Person(pid) ON DELETE SET NULL
+    -> )
+    -> PARTITION BY RANGE COLUMNS (plannedStart) (
+    ->     PARTITION p2025q1 VALUES LESS THAN ('2025-04-01'),
+    ->     PARTITION p2025q2 VALUES LESS THAN ('2025-07-01'),
+    ->     PARTITION p2025q3 VALUES LESS THAN ('2025-10-01'),
+    ->     PARTITION p2025q4 VALUES LESS THAN ('2026-01-01'),
+    ->     PARTITION p2026q1 VALUES LESS THAN ('2026-04-01'),
+    ->     PARTITION p2026q2 VALUES LESS THAN ('2026-07-01'),
+    ->     PARTITION p2026q3 VALUES LESS THAN ('2026-10-01'),
+    ->     PARTITION p2026q4 VALUES LESS THAN ('2027-01-01'),
+    ->     PARTITION pmax    VALUES LESS THAN (MAXVALUE)
+    -> );
+ERROR 1506 (HY000): Foreign keys are not yet supported in conjunction with partitioning
+mysql> CREATE TABLE ReservationP (
+    ->     resId        INT          NOT NULL,
+    ->     submissionTS TIMESTAMP    NOT NULL,
+    ->     plannedStart DATETIME     NOT NULL,
+    ->     plannedEnd   TIMESTAMP    NOT NULL,
+    ->     purpose      VARCHAR(255) NOT NULL,
+    ->     status       VARCHAR(20)  NOT NULL DEFAULT 'Pending',
+    ->     madeByPid    INT          NOT NULL,
+    ->     projectCode  VARCHAR(50)  NOT NULL,
+    ->     approverPid  INT,
+    ->     PRIMARY KEY (resId, plannedStart)
+    -> )
+    -> PARTITION BY RANGE COLUMNS (plannedStart) (
+    ->     PARTITION p2025q1 VALUES LESS THAN ('2025-04-01'),
+    ->     PARTITION p2025q2 VALUES LESS THAN ('2025-07-01'),
+    ->     PARTITION p2025q3 VALUES LESS THAN ('2025-10-01'),
+    ->     PARTITION p2025q4 VALUES LESS THAN ('2026-01-01'),
+    ->     PARTITION p2026q1 VALUES LESS THAN ('2026-04-01'),
+    ->     PARTITION p2026q2 VALUES LESS THAN ('2026-07-01'),
+    ->     PARTITION p2026q3 VALUES LESS THAN ('2026-10-01'),
+    ->     PARTITION p2026q4 VALUES LESS THAN ('2027-01-01'),
+    ->     PARTITION pmax    VALUES LESS THAN (MAXVALUE)
+    -> );
+Query OK, 0 rows affected (0.20 sec)
+
+mysql> INSERT INTO ReservationP SELECT * FROM Reservation;
+Query OK, 1200000 rows affected (33.46 sec)
+Records: 1200000  Duplicates: 0  Warnings: 0
+
+mysql> EXPLAIN SELECT COUNT(*) FROM ReservationP
+    -> WHERE plannedStart >= '2026-07-01' AND plannedStart < '2026-10-01';
++----+-------------+--------------+------------+-------+---------------+---------+---------+------+--------+----------+--------------------------+
+| id | select_type | table        | partitions | type  | possible_keys | key     | key_len | ref  | rows   | filtered | Extra                    |
++----+-------------+--------------+------------+-------+---------------+---------+---------+------+--------+----------+--------------------------+
+|  1 | SIMPLE      | ReservationP | p2026q3    | index | PRIMARY       | PRIMARY | 9       | NULL | 150740 |    11.11 | Using where; Using index |
++----+-------------+--------------+------------+-------+---------------+---------+---------+------+--------+----------+--------------------------+
+1 row in set, 1 warning (0.00 sec)
+
+mysql> SELECT COUNT(*) FROM ReservationP
+    -> WHERE plannedStart >= '2026-07-01' AND plannedStart < '2026-10-01';
++----------+
+| COUNT(*) |
++----------+
+|   151420 |
++----------+
+1 row in set (0.10 sec)
+
+mysql> SELECT COUNT(*) FROM Reservation IGNORE INDEX (ix_cover)
+    -> WHERE plannedStart >= '2026-07-01' AND plannedStart < '2026-10-01';
++----------+
+| COUNT(*) |
++----------+
+|   151420 |
++----------+
+1 row in set (1.60 sec)
+
+mysql> EXPLAIN SELECT COUNT(*) FROM ReservationP
+    -> WHERE MONTH(plannedStart) = 9;
++----+-------------+--------------+----------------------------------------------------------------------+-------+---------------+---------+---------+------+---------+----------+--------------------------+
+| id | select_type | table        | partitions                                                           | type  | possible_keys | key     | key_len | ref  | rows    | filtered | Extra                    |
++----+-------------+--------------+----------------------------------------------------------------------+-------+---------------+---------+---------+------+---------+----------+--------------------------+
+|  1 | SIMPLE      | ReservationP | p2025q1,p2025q2,p2025q3,p2025q4,p2026q1,p2026q2,p2026q3,p2026q4,pmax | index | NULL          | PRIMARY | 9       | NULL | 1190193 |   100.00 | Using where; Using index |
++----+-------------+--------------+----------------------------------------------------------------------+-------+---------------+---------+---------+------+---------+----------+--------------------------+
+1 row in set, 1 warning (0.00 sec)
+
+mysql> SELECT PARTITION_NAME, TABLE_ROWS
+    -> FROM information_schema.PARTITIONS
+    -> WHERE TABLE_SCHEMA = 'rlms_perf'
+    ->   AND TABLE_NAME = 'reservationp'
+    -> ORDER BY PARTITION_ORDINAL_POSITION;
++----------------+------------+
+| PARTITION_NAME | TABLE_ROWS |
++----------------+------------+
+| p2025q1        |     147595 |
+| p2025q2        |     149411 |
+| p2025q3        |     150369 |
+| p2025q4        |     145555 |
+| p2026q1        |     147474 |
+| p2026q2        |     148724 |
+| p2026q3        |     150740 |
+| p2026q4        |     150325 |
+| pmax           |          0 |
++----------------+------------+
+9 rows in set (0.02 sec)
+
+mysql> ANALYZE TABLE ReservationP;
++------------------------+---------+----------+----------+
+| Table                  | Op      | Msg_type | Msg_text |
++------------------------+---------+----------+----------+
+| rlms_perf.reservationp | analyze | status   | OK       |
++------------------------+---------+----------+----------+
+1 row in set (0.09 sec)
+
+mysql> SELECT COUNT(*) FROM ReservationP WHERE plannedStart < '2025-04-01';
++----------+
+| COUNT(*) |
++----------+
+|   148001 |
++----------+
+1 row in set (0.12 sec)
+
+mysql> DELETE FROM ReservationP WHERE plannedStart < '2025-04-01';
+Query OK, 148001 rows affected (1.57 sec)
+
+mysql> INSERT INTO ReservationP
+    -> SELECT * FROM Reservation WHERE plannedStart < '2025-04-01';
+Query OK, 148001 rows affected (5.65 sec)
+Records: 148001  Duplicates: 0  Warnings: 0
+
+mysql> ALTER TABLE ReservationP DROP PARTITION p2025q1;
+Query OK, 0 rows affected (0.08 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> SHOW VARIABLES LIKE 'innodb_file_per_table';
++-----------------------+-------+
+| Variable_name         | Value |
++-----------------------+-------+
+| innodb_file_per_table | ON    |
++-----------------------+-------+
+1 row in set (0.01 sec)
+
+mysql> SELECT FILE_NAME
+    -> FROM information_schema.FILES
+    -> WHERE FILE_NAME LIKE '%rlms_perf%';
++----------------------------------------+
+| FILE_NAME                              |
++----------------------------------------+
+| ./rlms_perf/academic.ibd               |
+| ./rlms_perf/administrative.ibd         |
+| ./rlms_perf/advises.ibd                |
+| ./rlms_perf/attached.ibd               |
+| ./rlms_perf/budget.ibd                 |
+| ./rlms_perf/calibrationrecord.ibd      |
+| ./rlms_perf/certification.ibd          |
+| ./rlms_perf/consumable.ibd             |
+| ./rlms_perf/consumes.ibd               |
+| ./rlms_perf/employee.ibd               |
+| ./rlms_perf/equipmentmodel.ibd         |
+| ./rlms_perf/equipmentunit.ibd          |
+| ./rlms_perf/faculty.ibd                |
+| ./rlms_perf/fundslab.ibd               |
+| ./rlms_perf/fundsprj.ibd               |
+| ./rlms_perf/holds.ibd                  |
+| ./rlms_perf/laboratory.ibd             |
+| ./rlms_perf/maintenance.ibd            |
+| ./rlms_perf/participates.ibd           |
+| ./rlms_perf/person.ibd                 |
+| ./rlms_perf/requires.ibd               |
+| ./rlms_perf/researchproject.ibd        |
+| ./rlms_perf/reservation.ibd            |
+| ./rlms_perf/reservationp#p#p2025q2.ibd |
+| ./rlms_perf/reservationp#p#p2025q3.ibd |
+| ./rlms_perf/reservationp#p#p2025q4.ibd |
+| ./rlms_perf/reservationp#p#p2026q1.ibd |
+| ./rlms_perf/reservationp#p#p2026q2.ibd |
+| ./rlms_perf/reservationp#p#p2026q3.ibd |
+| ./rlms_perf/reservationp#p#p2026q4.ibd |
+| ./rlms_perf/reservationp#p#pmax.ibd    |
+| ./rlms_perf/reserves.ibd               |
+| ./rlms_perf/stocks.ibd                 |
+| ./rlms_perf/student.ibd                |
+| ./rlms_perf/supplier.ibd               |
+| ./rlms_perf/supplies.ibd               |
+| ./rlms_perf/technical.ibd              |
++----------------------------------------+
+37 rows in set (0.01 sec)
+
+mysql> SELECT NAME, ROUND(FILE_SIZE/1048576) AS sizeMB
+    -> FROM information_schema.INNODB_TABLESPACES
+    -> WHERE NAME LIKE 'rlms_perf/%'
+    -> ORDER BY FILE_SIZE DESC;
++----------------------------------+--------+
+| NAME                             | sizeMB |
++----------------------------------+--------+
+| rlms_perf/reservation            |    236 |
+| rlms_perf/reserves               |    108 |
+| rlms_perf/consumes               |     44 |
+| rlms_perf/maintenance            |     20 |
+| rlms_perf/reservationp#p#p2025q2 |     20 |
+| rlms_perf/reservationp#p#p2025q3 |     20 |
+| rlms_perf/reservationp#p#p2025q4 |     20 |
+| rlms_perf/reservationp#p#p2026q1 |     20 |
+| rlms_perf/reservationp#p#p2026q2 |     20 |
+| rlms_perf/reservationp#p#p2026q3 |     20 |
+| rlms_perf/reservationp#p#p2026q4 |     20 |
+| rlms_perf/person                 |     12 |
+| rlms_perf/equipmentunit          |     11 |
+| rlms_perf/calibrationrecord      |     10 |
+| rlms_perf/student                |      9 |
+| rlms_perf/advises                |      9 |
+| rlms_perf/holds                  |      9 |
+| rlms_perf/attached               |      1 |
+| rlms_perf/employee               |      1 |
+| rlms_perf/participates           |      1 |
+| rlms_perf/stocks                 |      0 |
+| rlms_perf/budget                 |      0 |
+| rlms_perf/fundsprj               |      0 |
+| rlms_perf/supplies               |      0 |
+| rlms_perf/researchproject        |      0 |
+| rlms_perf/academic               |      0 |
+| rlms_perf/technical              |      0 |
+| rlms_perf/faculty                |      0 |
+| rlms_perf/consumable             |      0 |
+| rlms_perf/equipmentmodel         |      0 |
+| rlms_perf/requires               |      0 |
+| rlms_perf/laboratory             |      0 |
+| rlms_perf/fundslab               |      0 |
+| rlms_perf/administrative         |      0 |
+| rlms_perf/supplier               |      0 |
+| rlms_perf/certification          |      0 |
+| rlms_perf/reservationp#p#pmax    |      0 |
++----------------------------------+--------+
+37 rows in set (0.52 sec)
+
+mysql> CREATE TABLESPACE rlms_arch
+    ->     ADD DATAFILE 'rlms_arch.ibd' ENGINE = InnoDB;
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> 
+mysql> CREATE TABLE ReservationArchive2025Q1 (
+    ->     resId        INT PRIMARY KEY,
+    ->     plannedStart DATETIME    NOT NULL,
+    ->     plannedEnd   TIMESTAMP   NOT NULL,
+    ->     status       VARCHAR(20) NOT NULL,
+    ->     madeByPid    INT         NOT NULL
+    -> ) TABLESPACE rlms_arch;
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> 
+mysql> INSERT INTO ReservationArchive2025Q1
+    -> SELECT resId, plannedStart, plannedEnd, status, madeByPid
+    -> FROM Reservation WHERE plannedStart < '2025-04-01';
+Query OK, 148001 rows affected (5.35 sec)
+Records: 148001  Duplicates: 0  Warnings: 0
+
+mysql> 
+mysql> SELECT NAME, SPACE_TYPE
+    -> FROM information_schema.INNODB_TABLESPACES
+    -> WHERE NAME = 'rlms_arch';
++-----------+------------+
+| NAME      | SPACE_TYPE |
++-----------+------------+
+| rlms_arch | General    |
++-----------+------------+
+1 row in set (0.05 sec)
+
+mysql> ALTER TABLE ReservationP TABLESPACE rlms_arch;
+ERROR 1478 (HY000): InnoDB : A partitioned table is not allowed in a shared tablespace.
+mysql> 
