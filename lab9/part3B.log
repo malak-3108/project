@@ -1,0 +1,90 @@
+mysql> SELECT quantityOnHand FROM Stocks
+    -> WHERE labId = 1 AND consId = 1;
++----------------+
+| quantityOnHand |
++----------------+
+|          75.00 |
++----------------+
+1 row in set (0.00 sec)
+
+mysql> START TRANSACTION;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> SELECT quantityOnHand FROM Stocks
+    -> WHERE labId = 1 AND consId = 1;
++----------------+
+| quantityOnHand |
++----------------+
+|          75.00 |
++----------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT quantityOnHand FROM Stocks
+    -> WHERE labId = 1 AND consId = 1;
++----------------+
+| quantityOnHand |
++----------------+
+|          75.00 |
++----------------+
+1 row in set (0.00 sec)
+
+mysql> commit;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> SELECT quantityOnHand FROM Stocks
+    -> WHERE labId = 1 AND consId = 1;
++----------------+
+| quantityOnHand |
++----------------+
+|          70.00 |
++----------------+
+1 row in set (0.00 sec)
+
+mysql> START TRANSACTION ;
+ERROR 2013 (HY000): Lost connection to MySQL server during query
+No connection. Trying to reconnect...
+Connection id:    21
+Current database: rlms2
+
+Query OK, 0 rows affected (0.06 sec)
+
+mysql> SELECT resId , status FROM Reservation
+    -> WHERE resId = 9
+    -> FOR UPDATE ;
+Empty set (0.01 sec)
+
+mysql> start transaction;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> select resId, status from reservation
+    -> where resId = 8
+    -> for update
+    -> ;
+ERROR 1205 (HY000): Lock wait timeout exceeded; try restarting transaction
+mysql> start transaction;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> select resId, status from reservation
+    -> where resId = 8
+    -> for update;
++-------+----------+
+| resId | status   |
++-------+----------+
+|     8 | Approved |
++-------+----------+
+1 row in set (6.00 sec)
+
+mysql> rollback;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> start transaction;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> update Stocks set quantityOnHand = quantityOnHand - 1
+    -> where labId = 1 and consId = 2;
+Query OK, 1 row affected (0.02 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> update Stocks set quantityOnHand = quantityOnHand - 1
+    -> where labId = 1 and consId = 1;
+ERROR 1213 (40001): Deadlock found when trying to get lock; try restarting transaction

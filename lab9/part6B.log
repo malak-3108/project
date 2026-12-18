@@ -1,0 +1,21 @@
+mysql> start transaction;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> update Stocks set quantityonHand = quantityonHand - 1
+    -> where labId = 1 and consId = 2;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> update Stocks set quantityonHand = quantityonHand -1
+    -> where labId = 1 and consId = 1;
+ERROR 1213 (40001): Deadlock found when trying to get lock; try restarting transaction
+mysql> select quantityonHand
+    -> from Stocks
+    -> where labId = 1 and consId = 2;
++----------------+
+| quantityonHand |
++----------------+
+|          12.00 |
++----------------+
+1 row in set (0.00 sec)
+
